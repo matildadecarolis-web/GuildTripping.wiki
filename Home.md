@@ -1,4 +1,4 @@
-# 🛡️ Benvenuti nella Wiki di GuildTripping
+# Benvenuti nella Wiki di GuildTripping
 
 **GuildTripping** è un gioco di ruolo gestionale a turni sviluppato in Java.
 Il giocatore è a capo di una gilda di avventurieri e deve prepararla a un evento finale: l'**Assalto dei Goblin**, che arriverà al termine del quindicesimo turno.
