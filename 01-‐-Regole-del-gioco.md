@@ -67,6 +67,10 @@ La regola è mostrata al giocatore durante tutta la partita, sotto l'indicazione
 
 La schermata finale mostra la forza della gilda, il tiro del dado, la difficoltà e il punteggio. Il risultato viene salvato nello **storico**, e le ultime cinque partite sono visibili nella schermata iniziale. Da qui si può iniziare una nuova partita, che riparte da zero.
 
+### Salvataggio dei dati (persistenza)
+
+Lo storico è conservato nel file storico_partite.json, nella cartella da cui si avvia il gioco. È un array JSON di PartitaSalvata (nome della gilda, vittoria, punteggio, difficoltà e data), letto e scritto da StoricoJson tramite Gson attraverso l’interfaccia StoricoRepository. Si salva solo il riepilogo delle partite concluse, non lo stato di una partita in corso. Se il file non c’è, lo storico parte vuoto. Se il file è danneggiato o non si riesce a scriverlo, l’errore viene scritto sulla console e il gioco prosegue con lo storico vuoto.
+
 ### Il bilanciamento
 
 I valori del gioco sono stati scelti con l'aiuto dell'IA. 
