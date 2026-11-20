@@ -1,4 +1,4 @@
-## 6. Estendibilità
+## 5. Estendibilità
 
 Il progetto è organizzato in modo che le nuove funzionalità si aggiungano soprattutto **scrivendo classi nuove**, modificando il meno possibile quelle esistenti. Di seguito i meccanismi previsti, con i passi concreti.
 
