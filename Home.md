@@ -3,7 +3,7 @@
 **GuildTripping** è un gioco di ruolo gestionale a turni sviluppato in Java.
 Il giocatore è a capo di una gilda di avventurieri e deve prepararla a un evento finale: l'**Assalto dei Goblin**, che arriverà al termine del quindicesimo turno.
 
-## 🎯 Obiettivo del gioco
+## Obiettivo del gioco
 
 Il giocatore deve:
 
@@ -16,7 +16,7 @@ Il giocatore deve:
 
 Non vince chi si allena di più, ma chi trova l'equilibrio tra crescita e recupero!
 
-## 🖥️ Tecnologie utilizzate
+## Tecnologie utilizzate
 
 * Java 25
 * JavaFX
