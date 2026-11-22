@@ -67,17 +67,23 @@ La regola è mostrata al giocatore durante tutta la partita, sotto l'indicazione
 
 La schermata finale mostra la forza della gilda, il tiro del dado, la difficoltà e il punteggio. Il risultato viene salvato nello **storico**, e le ultime cinque partite sono visibili nella schermata iniziale. Da qui si può iniziare una nuova partita, che riparte da zero.
 
-### Salvataggio dei dati (persistenza)
+### Organizzazione dei dati e persistenza
 
-Lo storico è conservato nel file storico_partite.json, nella cartella da cui si avvia il gioco. È un array JSON di PartitaSalvata (nome della gilda, vittoria, punteggio, difficoltà e data), letto e scritto da StoricoJson tramite Gson attraverso l’interfaccia StoricoRepository. Si salva solo il riepilogo delle partite concluse, non lo stato di una partita in corso. Se il file non c’è, lo storico parte vuoto. Se il file è danneggiato o non si riesce a scriverlo, l’errore viene scritto sulla console e il gioco prosegue con lo storico vuoto.
+Durante la partita i dati restano in memoria: `Partita` contiene il turno, le azioni rimaste, gli eroi in recupero e la `Gilda`; la `Gilda` contiene l'oro e gli `Eroe`; ogni `Eroe` contiene forza, energia, salute e la propria `Classe` (vedi pagina 3). Ogni nuova partita crea tutti questi oggetti da capo.
+
+Tra un avvio e l'altro si conserva solo lo storico delle partite concluse, nel file `storico_partite.json`, nella cartella da cui si avvia il gioco. È un array JSON di `PartitaSalvata` (nome della gilda, vittoria, punteggio, difficoltà e data). Lo stato di una partita in corso non viene salvato.
+
+Il salvataggio è definito dall'interfaccia `StoricoRepository` e implementato da `StoricoJson`, che legge e scrive il file tramite Gson. `ControllerGioco` conosce solo l'interfaccia, quindi per salvare in un altro modo basta una nuova implementazione.
+
+Se il file non c'è, lo storico parte vuoto. Se il salvataggio non riesce, l'errore viene scritto sulla console e si perde solo la partita appena conclusa. Se il file è danneggiato, la schermata iniziale mostra uno storico vuoto e anche i salvataggi successivi falliscono finché il file non viene cancellato: è un limite noto.
 
 ### Il bilanciamento
 
-I valori del gioco sono stati scelti con l'aiuto dell'IA. 
+I valori del gioco sono stati scelti con l'aiuto dell'IA, che ha simulato migliaia di partite con strategie diverse.
 Con i valori attuali:
 
 * giocando a caso non si vince praticamente mai;
-* allenando gli eroi senza mai farli recuperare si vince in circa il 10% dei casi;
-* allenando gli eroi e facendoli recuperare prima dell'evento finale si vince in circa il 75% dei casi.
+* allenando gli eroi senza mai farli recuperare si vince raramente;
+* allenando gli eroi e facendoli recuperare prima dell'evento finale le probabilità di vittoria aumentano nettamente.
 
 Tutti i valori numerici sono raccolti nella classe `Configurazione`, tranne quelli propri di ogni classe di eroe e dell'evento finale.
